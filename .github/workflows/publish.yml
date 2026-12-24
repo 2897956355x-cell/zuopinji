@@ -1,0 +1,41 @@
+name: Publish portfolio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: Assemble and check the portfolio
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p _site/films
+          cp index.html book.css paper.css mark.svg works.js site.js stage.js _site/
+          touch _site/.nojekyll
+          for attempt in 1 2 3; do
+            gh release download assets-v1 --dir _site/films --clobber && break
+            sleep 8
+          done
+          (cd _site/films && sha256sum -c ../../SHA256SUMS)
+          mv _site/films/images.zip "$RUNNER_TEMP/images.zip"
+          unzip -q "$RUNNER_TEMP/images.zip" -d _site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment
