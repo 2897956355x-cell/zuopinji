@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="referrer" content="no-referrer">
+<title>作品集</title>
+<meta property="og:title" content="作品集">
+<meta property="og:type" content="website">
+<meta property="og:description" content="向珈萱 Joce Xiang · AI 导演及视觉设计作品集">
+<meta name="description" content="向珈萱 Joce Xiang，AI 导演。公司影像项目、校园影视广告、AIGC 设计、平面设计与广告文案。">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="paper.css?v=motion2">
+<link rel="stylesheet" href="book.css">
+<script defer src="works.js"></script>
+<script defer src="site.js"></script>
+<script defer src="stage.js?v=motion2"></script>
+</head><body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="jx" viewBox="0 0 84 55">
+  <path fill="currentColor" d="M6 1H39V2.4C33.5 2.4 31.3 3.6 31.3 9V33.5C31.3 47 23 52.8 13.4 52.8C5.2 52.8 1 48.7 1 43.1C1 40.3 2.9 38.4 5.5 38.4C8.2 38.4 10.1 40.4 10.1 43C10.1 45.1 8.7 46.3 8.7 48C8.7 49.7 10.8 51 13.7 51C20.3 51 22.8 45.6 22.8 36V8.3C22.8 3.6 20.5 2.4 6 2.4Z"/>
+  <path transform="translate(10 0)" fill="currentColor" d="M10 10H38V11.5C32.8 11.7 32.6 13.1 35 16.1L45.1 28.5 55.3 16.5C58.3 12.7 56 11.8 51.6 11.5V10H72V11.5C65.4 11.7 62.2 13.1 58.6 17.2L46.6 30.3 59.8 46.5C63.6 50.8 66 51.4 73 51.5V53H44V51.5C49 51.3 51 50.4 48.2 46.7L39.4 35 28.3 47.4C25.6 51.1 29.3 51.2 33.5 51.5V53H15.3V51.5C19.4 51.2 22.1 50 26.5 45.1L38.2 33.3 26 18.1C22 13.6 18.4 11.8 10 11.5Z"/>
+ </symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3.8Q6 2.3 7.6 3.1L21 11Q22.4 12 21 13L7.6 20.9Q6 21.7 6 20.2Z" fill="currentColor"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M4 20L20 4M5 4H20V19"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M2 12H22M13 3l9 9-9 9"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></symbol>
+<symbol id="corner" viewBox="0 0 24 24"><path d="m3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+
+</defs>
+</svg>
+<header><a class="brand" href="#home" aria-label="向珈萱 Joce Xiang"><svg><use href="#jx"/></svg><span>向珈萱</span></a>
+<nav><a href="#home" data-en="Featured">精选</a><a href="#studio" data-en="Studio">公司项目</a><a href="#campus" data-en="Campus">校园作品</a><a href="#about" data-en="About">关于我</a></nav>
+<div class="tools"><button id="language" aria-label="Switch to English"><b>中</b><i>/</i><span>EN</span></button><a class="contact" href="#contact"><span data-en="Contact">联系我</span><svg class="line"><use href="#out"/></svg></a></div></header>
+<main>
+<section id="home" aria-label="Joce Xiang">
+ <div id="focus"></div><div id="orbit"></div>
+ <div class="stage">
+  <div class="identity">
+   <p>AI Director <i></i> Visual Designer</p><h1>Joce <em>Xiang</em></h1>
+  </div>
+  <div class="chapter-label"><small>01 &nbsp; / &nbsp; <span data-en="Featured films">精选影像</span></small><h2>Selected<br><em>Films</em></h2></div>
+  <div id="deck" role="group" aria-label="精选影像 Featured films"></div>
+  <div id="shortlist"></div>
+  <button class="caption" data-open="ghost"><span aria-live="polite"></span><svg class="line"><use href="#out"/></svg></button>
+  <button id="vortex" data-open="reel"><i><svg><use href="#play"/></svg></i><em>Showreel</em><small>00:30</small></button>
+  <div class="rail">
+   <button id="reel" data-open="reel"><i><svg><use href="#play"/></svg></i><span>Showreel</span><small>00:30</small></button>
+   <a class="scroll" href="#focus"><span data-en="Scroll to explore">向下滚动</span><svg class="line"><use href="#right"/></svg></a>
+   <div class="controls"><div class="meter"><b>01</b><i></i><span>09</span></div>
+   <button class="round prev" aria-label="上一部 Previous film" data-move="-1"><svg class="line"><use href="#right"/></svg></button>
+   <button class="round" aria-label="下一部 Next film" data-move="1"><svg class="line"><use href="#right"/></svg></button></div>
+  </div>
+  <div class="drag-hint"><svg class="line prev-arrow"><use href="#right"/></svg><span data-en="Drag to browse">左右拖动选片</span><svg class="line"><use href="#right"/></svg></div>
+  <span class="dragtip"><svg class="line prev-arrow"><use href="#right"/></svg><span data-en="Drag">拖动</span><svg class="line"><use href="#right"/></svg></span>
+ </div>
+</section>
+
+<section class="chapter studio" id="studio">
+ <div class="section-title"><div><small>01 <i>/</i> <span data-en="Professional Projects">公司项目</span></small><h2>Studio <em>Work</em></h2></div>
+ <div class="views"><button data-view="grid" aria-label="网格 Grid" aria-pressed="true"><svg viewBox="0 0 20 20"><path fill="currentColor" d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg></button><button data-view="list" aria-label="列表 List" aria-pressed="false"><svg viewBox="0 0 20 20" class="line"><path d="M1 4H19M1 10H19M1 16H19"/></svg></button></div></div>
+ <div id="professional" class="collection"></div>
+</section>
+
+<section id="campus" class="chapter campus">
+ <div class="section-title"><div><small>02 <i>/</i> <span data-en="Student Projects">校园作品</span></small><h2>Campus <em>Archive</em></h2></div></div>
+ <div class="folders" role="group" aria-label="校园作品 Campus"></div>
+ <div id="school" class="collection"></div>
+</section>
+<section class="about chapter" id="about"><div class="photo"><img loading="lazy" src="media/3-1.webp" alt="向珈萱"><span>Joce Xiang</span></div>
+ <div class="bio"><small>03 <i>/</i> <span data-en="Profile">关于我</span></small><h2>Hi, I'm <em>Joce</em></h2>
+ <p data-en="I’m Joce Xiang, an AI director with a background in visual communication. I used to draw a whole city around a magnolia. These days my starting point might be a toast at a dinner table, or a red smoke signal in an empty field.">我是向珈萱，朋友们叫我 Joce。学视觉传达时，我把一座城市画进一朵玉兰里。现在做 AI 导演，我会从一个动作开始想一支片子。比如饭桌上举起的一杯酒，或者空地上升起的一缕红烟。</p>
+ <dl><dt data-en="Current role">现在</dt><dd data-en="AI Director">AI 导演</dd><dt data-en="Experience">经历</dt><dd data-en="Balabala · AI Visual Design Intern">巴拉巴拉品牌形象部 · AI 视觉实习</dd><dt data-en="Education">教育</dt><dd data-en="Hubei Normal University · Visual Communication Design">湖北师范大学 · 视觉传达设计</dd></dl></div>
+</section>
+</main>
+<footer id="contact"><small data-en="Contact">联系我</small><div class="reach"><a id="email"></a><button id="copy" aria-live="polite" data-en="Copy email">复制邮箱</button></div>
+<div class="colophon"><span>© Joce Xiang</span><a href="#home"><span data-en="Back to top">回到顶部</span> ↑</a></div></footer>
+<dialog id="detail" aria-labelledby="title"><div class="bar"><span id="breadcrumb"></span><button class="round" data-close aria-label="关闭 Close"><svg class="line"><use href="#cross"/></svg></button></div><div id="body"></div></dialog>
+<dialog id="large" aria-label="查看原图 Image viewer"><div class="bar"><span id="count"></span><button class="round" data-close aria-label="关闭 Close"><svg class="line"><use href="#cross"/></svg></button></div><div class="zoom"><img alt=""></div><div class="picops"><button class="round prev" data-shift="-1" aria-label="上一张 Previous"><svg class="line"><use href="#right"/></svg></button><button id="scale">100%</button><button class="round" data-shift="1" aria-label="下一张 Next"><svg class="line"><use href="#right"/></svg></button></div></dialog>
+</body></html>
