@@ -228,3 +228,32 @@ footer{padding-bottom:2.8vw}.reach{flex-wrap:wrap;gap:1em;margin:1em auto 6vw}
  #shortlist button{gap:.6em}
 }
 .stage .scroll{will-change:transform}
+
+/* Studio posters share a 16:9 stage. Keep the whole vertical key art and both widescreen titles. */
+.tile{overflow:hidden}
+.tile img,.triptych,.doublebill{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.triptych,.doublebill{display:grid;background:#080808;overflow:hidden}
+.triptych{grid-template-columns:1fr 31.5% 1fr;grid-template-rows:100%}
+.doublebill{grid-template-columns:100%;grid-template-rows:47.2% 52.8%}
+.triptych img,.doublebill img{min-width:0;min-height:0}
+.triptych img:nth-child(2),.doublebill img{object-fit:contain}
+[data-open=chicken] .hoverfilm{left:34.25%;width:31.5%}
+[data-open=pmmi] .hoverfilm{height:47.2%;object-fit:contain;background:#000}
+[data-open=banquet] :is(.cover,.panel,.tile) img,.panel[data-open=banquet] img,.tile[data-open=banquet] img{scale:1.034}
+:is(.panel,#professional .item):hover img{transform:none}
+#detail .thumbnails .poster-thumb{object-fit:contain}
+#professional:not(.list) .item{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.6em;align-content:start;align-items:start}
+#professional:not(.list) .cover{grid-column:1/-1;width:100%}
+#professional .cover .length{display:none}
+#professional:not(.list) .item>.length{display:flex;gap:.48em;align-items:center;font:400 clamp(10px,.83vw,15px)/1.45 var(--mono);color:#aaa;margin-top:clamp(15px,1.46vw,30px)}
+@media(min-width:991px){
+ #professional:not(.list){grid-template-columns:repeat(6,minmax(0,1fr))}
+ #professional:not(.list) .item{grid-column:span 2}
+ #professional:not(.list) .item:is([data-id=overwatch],[data-id=delta]){grid-column:span 3}
+}
+@media(min-width:561px) and (max-width:990px){
+ #professional:not(.list) .item:first-child{grid-column:span 2}
+}
+@media(max-height:620px) and (orientation:landscape){
+ #shortlist button{padding:.32svh 0}
+}
