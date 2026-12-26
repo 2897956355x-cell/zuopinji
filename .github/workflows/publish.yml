@@ -34,6 +34,19 @@ jobs:
           (cd _site/films && sha256sum -c ../../SHA256SUMS)
           mv _site/films/images.zip "$RUNNER_TEMP/images.zip"
           unzip -q "$RUNNER_TEMP/images.zip" -d _site
+          edition="$RUNNER_TEMP/edition"
+          mkdir -p "$edition"
+          for attempt in 1 2 3; do
+            gh release download assets-v2 --dir "$edition" --clobber && break
+            sleep 8
+          done
+          (cd "$edition" && sha256sum -c -) <<'CHECKSUMS'
+          ef31b7ac9c0bb6995948285fb9dbfbb0954654a255d2fcf241575592070fb650  c13.mp4
+          ed825336581732a968f3a7eede79a1a508cb1bf162dece50f59fb99260809a6b  c14.mp4
+          a49f2973ce66abcdd3ef95626fcd52213a086292247d1c7607ca78b850fceb6f  visuals.zip
+          CHECKSUMS
+          mv "$edition/c13.mp4" "$edition/c14.mp4" _site/films/
+          unzip -qo "$edition/visuals.zip" -d _site
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
