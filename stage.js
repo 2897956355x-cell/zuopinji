@@ -8,7 +8,7 @@
  const cards=studio.map((w,i)=>{
    const b=document.createElement('button')
    b.className='panel';b.dataset.open=w.id
-   b.innerHTML='<img draggable="false" alt="" fetchpriority="'+(i===0?'high':'auto')+'" src="'+poster(w)+'"><span class="pop">'+icon('play')+'</span>'
+   b.innerHTML=artwork(w,true)+'<span class="pop">'+icon('play')+'</span>'
    deck.append(b)
    return b
  })
@@ -104,7 +104,7 @@
  const kicker=name.querySelector('p'),wordmark=name.querySelector('h1')
  const reelType=ring.querySelector('em'),reelSwitch=ring.querySelector('i'),reelTime=ring.querySelector('small')
  const shotData={
-   ghost:['c06',25],banquet:['c12',43],drop:['c09',30.5],pmmi:['c04',2],
+   ghost:['c06',25],banquet:['c12',43],drop:['c09',30.5],overwatch:['c13',71],delta:['c14',97],pmmi:['c02',2],
    hearth:['c10',8],hex:['c03',14],chicken:['c01',6],festival:['c08',14],flash:['c05',.9]
  }
  let scene=null
@@ -174,7 +174,7 @@
      for(let i=0;i<N;i++){
        const b=layers[j][i],a=i*tau/N+rot
        const x=width/2+dx*(j+1.3)+Math.sin(a)*radius,y=height/2+dy*(j+1.3)+Math.cos(a)*radius
-       const z=radius*(.583-.015*j)/size
+       const z=radius*(.583-.015*j)*Math.min(1,9/N)/size
        b.style.transform=place(x,y,z,-a*deg,0,27+6*j)
        b.style.opacity=alpha*(.86+.14*Math.cos(a))
      }
@@ -191,17 +191,17 @@
    for(let i=0;i<N;i++){
      const target=layout[i]
      if(!target)continue
-     const row=Math.floor(i/3),col=i%3
-     const delay=Math.hypot(row-1,col-1)
+     const row=i<3?0:i<5?1:2+Math.floor((i-5)/3),col=i<3?i:i<5?i-2.5:(i-5)%3
+     const delay=Math.hypot(row-1.5,col-1)
      const spread=step(3.105+delay*.045,3.512+delay*.026,t)
      const dock=smooth(3.414+(row+col)*.009,3.926,t)
-     const block=Math.min(w*.30,h*.442)*(.24+.76*spread)
-     const x=w/2+(col-1)*block*1.034,y=h/2+(row-1)*block*.601
+     const block=Math.min(w*.30,h*.38)*(.24+.76*spread)
+     const x=w/2+(col-1)*block*1.034,y=h/2+(row-1.5)*block*.601
      const xx=lerp(x,target.x,dock)
      const yy=lerp(y,target.y,dock)+smooth(3.627,3.932,t)*(4-raw)*scrollUnit
      const zoom=lerp(block,target.width,dock)/s
      const b=tiles[i],alpha=spread*(1-step(3.94,3.985,t))
-     b.style.transform=place(xx,yy,zoom,(1-spread)*((col-1)*9-(row-1)*5),(1-spread)*18*(1-col),(1-spread)*(row-1)*14)
+     b.style.transform=place(xx,yy,zoom,(1-spread)*((col-1)*9-(row-1.5)*5),(1-spread)*18*(1-col),(1-spread)*(row-1.5)*14)
      b.style.opacity=alpha;b.style.pointerEvents=alpha>.52?'auto':'none'
    }
  }
@@ -327,7 +327,7 @@
      const roll=Math.cos(turnAngle),twist=Math.sin(turnAngle)
      const rx=curveX*roll+curveY*twist,ry=curveY*roll-curveX*twist
      x=lerp(x,rx,flat);y=lerp(y,ry,flat)
-     const blossom=lerp(spacing*(.962+.041*Math.min(3,a)),radius*.59,bend)
+     const blossom=lerp(spacing*(.962+.041*Math.min(3,a)),radius*.59*Math.min(1,9/N),bend)
      scale=lerp(scale,blossom,flat)
      yaw=lerp(yaw,clamp(-d*9,-33,33)*(1-bend),flat)
      pitch=lerp(pitch,25*bend,flat)
