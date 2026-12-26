@@ -9,7 +9,8 @@ const groups=[
 ]
 const studio=entries.filter(w=>w.group==='work'),detail=$('#detail'),large=$('#large')
 const base=new URL('.',document.currentScript.src).href
-const image=k=>base+'media/'+k+'.webp'
+const artworkURL=k=>base+'covers/'+k+'.webp?v=1225'
+const image=k=>k.startsWith('art/')?artworkURL(k.slice(4)):base+'media/'+k+'.webp'
 const video=k=>base+'films/'+k+'.mp4'
 const number=n=>String(n).padStart(2,'0')
 const time=d=>number(Math.floor(d/60))+':'+number(d%60)
@@ -24,13 +25,20 @@ const get=id=>entries.find(e=>e.id===id)
 const getByClip=id=>entries.find(e=>e.videos.some(v=>v.key===id))
 const fixed=$$('[data-en]')
 for(const n of fixed)n.dataset.zh=n.textContent
-const poster=w=>w.poster?base+"covers/"+w.poster+".webp":image(w.cover)
+const poster=w=>w.poster?artworkURL(w.poster):image(w.cover)
+function artwork(w,hero=false){
+ const img=src=>'<img draggable="false" alt="" '+(hero?(w.id==='ghost'?'fetchpriority="high"':''):'loading="lazy"')+' src="'+src+'">'
+ const main=img(poster(w))
+ if(w.id==='chicken')return '<span class="triptych">'+img(image('snow'))+main+img(image('snow_1'))+'</span>'
+ if(w.id==='pmmi')return '<span class="doublebill">'+main+img(artworkURL(w.videos[1].poster))+'</span>'
+ return main
+}
 function card(w,i){
  const count=w.videos.length,len=count>1?count+' '+lang('支影片','films'):count?time(w.videos[0].duration):'',
  read=w.group==='copy', t=fullTitle(w)
  const stamp=len?'<span class="length">'+icon('play')+len+'</span>':''
  let thumb=read?'<span class="cover pen"><span class="quote">“</span><span class="excerpt">'+w.note.split('\n').filter(Boolean).slice(0,3).join('\n')+'</span><em>0'+(i+1)+' ↗</em></span>':
- '<span class="cover"><img loading="lazy" src="'+poster(w)+'" alt=""><span class="pop">'+icon(count?'play':'out')+'</span>'+stamp+'</span>'
+ '<span class="cover">' +artwork(w)+'<span class="pop">'+icon(count?'play':'out')+'</span>'+stamp+'</span>'
  return '<button class="item" data-id="'+w.id+'" data-open="'+w.id+'"><span class="num">'+number(i+1)+'</span>'+thumb+'<span class="info"><strong>'+t+'</strong><span class="type">'+lang(w.type,w.kind)+'</span></span>' +stamp+'</button>'
 }
 function loadFolder(id){
@@ -61,7 +69,7 @@ function switchVersion(n,autoplay=true){
  if(!player||!f)return
  variant=n
  $$('.version').forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
- player.poster=n===0 ? poster(current) : image(f.key)
+ player.poster=f.poster?artworkURL(f.poster):n===0 ? poster(current) : image(f.key)
  player.style.setProperty('--shape',f.shape)
  player.src=video(f.key)
  player.setAttribute('aria-label',fullTitle(current)+' '+f.label[en?1:0])
@@ -110,7 +118,7 @@ function openProject(id,viaLink=false){
  }
  const meta='<div class="meta">'+(w.role?'<p>'+lang(w.role,w.credit)+'</p>':'')+(w.award?'<p class="award">✳ '+lang(w.award,w.prize)+'</p>':'')+'</div>'
  const copy='<div class="story">'+title+meta+'<p class="note" '+(isText?'lang="zh-CN"':'')+'>'+lang(w.note,w.description)+'</p></div>'
- const thumbs=isText?'':'<div class="photo-index"><span>'+lang(n?'剧照与设计稿':'图集',n?'Frames & artwork':'Gallery')+'</span><span id="position"></span></div><div class="thumbnails">'+w.images.map((k,i)=>'<button data-index="'+i+'" aria-label="'+lang('图片 ','Image ')+(i+1)+'"><img src="'+image(k)+'" loading="lazy" alt=""></button>').join('')+'</div>'
+ const thumbs=isText?'':'<div class="photo-index"><span>'+lang(n?'剧照与设计稿':'图集',n?'Frames & artwork':'Gallery')+'</span><span id="position"></span></div><div class="thumbnails">'+w.images.map((k,i)=>'<button data-index="'+i+'" aria-label="'+lang('图片 ','Image ')+(i+1)+'"><img class="'+(k.startsWith("art/")?"poster-thumb":"")+'" src="'+image(k)+'" loading="lazy" alt=""></button>').join('')+'</div>'
  $('#body').innerHTML=versions+stage+(n||isText?copy+thumbs:thumbs+copy)+buttons(w)
  mount()
  if(!isText)showImage(0)
