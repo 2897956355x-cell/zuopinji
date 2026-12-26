@@ -1,4 +1,4 @@
-// 作品资料。图片用 media 文件名，视频用 films 文件名，均省略扩展名。
+// 作品资料。图片默认来自 media，art/ 对应 covers，视频来自 films。
 const archive = {
   "profile": {
     "email": "2897956355@qq.com",
@@ -122,7 +122,8 @@ const archive = {
       "images": [
         "c12",
         "c12_1",
-        "c12_2"
+        "c12_2",
+        "art/banquet"
       ],
       "note": "窗外的城市、餐桌上的刀叉、落在脸上的灯光，先后交代了这场晚宴。席间的对视被切成短促的特写，等到人物站起身，彩窗前的长镜头才让他们重新出现在同一画面里。",
       "description": "City lights beyond the window give way to cutlery and faces at a dinner table. Quick close-ups trade glances between the guests. Against a wall of stained glass, the camera finally gathers the figures in a single frame.",
@@ -154,10 +155,78 @@ const archive = {
       "images": [
         "c09",
         "c09_1",
-        "c09_2"
+        "c09_2",
+        "art/drop"
       ],
       "note": "一缕红烟把视线引向空投箱，落地的却是一间橙色小店。玩偶、游戏角色和真人队伍轮番入画，最后在同一块空地上跳起舞。",
       "description": "Red smoke marks a supply drop. What lands is a tiny orange shop. Mascots, players and live-action performers take turns in front of the lens before joining the same dance.",
+      "role": "",
+      "credit": "",
+      "award": "",
+      "prize": ""
+    },
+    {
+      "id": "overwatch",
+      "poster": "overwatch",
+      "group": "work",
+      "zh": "守望先锋 · 全球总决赛",
+      "en": "Overwatch · World Finals",
+      "type": "广州站 · 开赛宣传片",
+      "kind": "Guangzhou · Opening Film",
+      "videos": [
+        {
+          "key": "c13",
+          "duration": 118,
+          "shape": 1.7777777777777777,
+          "label": [
+            "正片",
+            "Film"
+          ]
+        }
+      ],
+      "cover": "c13",
+      "images": [
+        "c13",
+        "c13_1",
+        "c13_2",
+        "art/overwatch"
+      ],
+      "note": "广州早茶铺里，蒸笼腾空，选手接招。拳掌的节奏一路带到赛场，醒狮在烟花下登上高桩。",
+      "description": "A steamer basket flies across a Guangzhou teahouse. The players trade blows, carrying the rhythm from the tea tables into the arena. Under the fireworks, two lions take to the poles.",
+      "role": "",
+      "credit": "",
+      "award": "",
+      "prize": ""
+    },
+    {
+      "id": "delta",
+      "poster": "delta",
+      "group": "work",
+      "zh": "三角洲行动 · 烽火世界杯",
+      "en": "Delta Force · Invitational",
+      "type": "斯德哥尔摩 · 赛事主宣",
+      "kind": "Stockholm · Tournament Film",
+      "videos": [
+        {
+          "key": "c14",
+          "duration": 158,
+          "shape": 1.7777777777777777,
+          "label": [
+            "正片",
+            "Film"
+          ]
+        }
+      ],
+      "cover": "c14",
+      "images": [
+        "c14",
+        "c14_1",
+        "c14_2",
+        "aurora",
+        "art/delta"
+      ],
+      "note": "从极光下的雪原到斯德哥尔摩上空，冰蓝的雪光与橙色火光交替出现。镜头掠过城市，各支战队依次亮相。",
+      "description": "Aurora light gives way to flashes of orange against the snow. The camera sweeps over Stockholm before the teams step into view.",
       "role": "",
       "credit": "",
       "award": "",
@@ -188,7 +257,8 @@ const archive = {
           "label": [
             "赛事预告",
             "Teaser"
-          ]
+          ],
+          "poster": "pmmi-teaser"
         }
       ],
       "cover": "c02",
@@ -198,7 +268,9 @@ const archive = {
         "c02_2",
         "c04",
         "c04_1",
-        "c04_2"
+        "c04_2",
+        "art/pmmi",
+        "art/pmmi-teaser"
       ],
       "note": "选手从超宽画幅的两侧相向出场，奖杯占据中轴。红色的赛点局与冷色调的预告片使用不同的节奏，将视线从个人带向队伍。",
       "description": "Competitors enter from opposite ends of an ultra-wide screen. A trophy anchors the center. The red match-point film and its cooler teaser move from individual players to the team.",
@@ -230,7 +302,8 @@ const archive = {
       "images": [
         "c10",
         "c10_1",
-        "c10_2"
+        "c10_2",
+        "art/hearth"
       ],
       "note": "隔着铁栏的对话把两个人物分在画面两侧。视线越过栏杆，走廊里的脚步和门后的身影逐渐把同一空间打开。",
       "description": "A conversation through bars splits the frame in two. The scene opens up with a glance across the corridor and a pair of faces behind a doorway.",
@@ -262,7 +335,8 @@ const archive = {
       "images": [
         "c03",
         "c03_1",
-        "c03_2"
+        "c03_2",
+        "art/hex"
       ],
       "note": "从演播室转到不同选手的房间，保留每个人看向屏幕时的表情和手势。分散的空间被一次次切回到同一场比赛。",
       "description": "A studio set gives way to individual rooms. Glances at monitors and small gestures connect the players across separate spaces.",
@@ -294,7 +368,8 @@ const archive = {
       "images": [
         "c01",
         "c01_1",
-        "c01_2"
+        "c01_2",
+        "art/chicken"
       ],
       "note": "从雪地里的一顶头盔开始，镜头一路向上，把雪山、冰面与一桌热气腾腾的大盘鸡装进竖幅画面。",
       "description": "A helmet in the snow starts a vertical journey through an icy landscape to a steaming platter of chicken.",
@@ -326,7 +401,8 @@ const archive = {
       "images": [
         "c08",
         "c08_1",
-        "c08_2"
+        "c08_2",
+        "art/festival"
       ],
       "note": "在楼与楼之间抬起头的巨型小黄鸡，钻进了街道、火锅和路人的手机屏幕。随着夜色落下，城市天际线成为最后一块屏幕。",
       "description": "A giant yellow chicken pops up between apartment buildings, at a hotpot table and on a passerby’s phone. As night falls, the skyline becomes the final screen.",
@@ -370,7 +446,8 @@ const archive = {
         "c05_2",
         "c11",
         "c11_1",
-        "c11_2"
+        "c11_2",
+        "art/flash"
       ],
       "note": "从车窗里出现的蒙面人，到云层里的 FLASH，沿着一辆车的行驶路线，把路面、城镇和高空连起来。另收录开车片段的短版。",
       "description": "A masked figure at the car window leads into a chase. The route crosses fields and town streets before FLASH appears in the clouds. Includes a separate driving cut.",
